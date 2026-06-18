@@ -1,0 +1,141 @@
+﻿<Window x:Class="WpfAppProyectoProyecto3A.WinPilotos"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppProyectoProyecto3A"
+        mc:Ignorable="d"
+        Background="{StaticResource FondoTotal}"
+        Title="WinPilotos" Height="560" Width="900">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="LISTA DE PILOTOS"
+               FontSize="30"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="10"/>
+
+        <DataGrid x:Name="dgPilotos"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="10">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding idPiloto}" Width="80"/>
+                <DataGridTextColumn Header="Nombre" Binding="{Binding nombre}" Width="260"/>
+                <DataGridTextColumn Header="Licencia" Binding="{Binding licencia}" Width="220"/>
+                <DataGridTextColumn Header="Horas de Vuelo" Binding="{Binding horasVuelo}" Width="275"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- para agregar al piloto-->
+        <Border Grid.Row="2"
+                BorderBrush="Orange"
+                BorderThickness="1"
+                Background="#99000000"
+                Padding="10"
+                Margin="10">
+
+            <StackPanel>
+                <Label Content="REGISTRAR NUEVO PILOTO"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+
+                    <StackPanel Margin="8,0">
+                        <Label Content="Nombre:"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+                        <TextBox x:Name="txtNombrePiloto"
+                                 Width="180"
+                                 Height="28"
+                                 MaxLength="50"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="8,0">
+                        <Label Content="Licencia:"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+                        <TextBox x:Name="txtLicenciaPiloto"
+                                 Width="170"
+                                 Height="28"
+                                 MaxLength="30"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="8,0">
+                        <Label Content="Horas de vuelo:"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+                        <TextBox x:Name="txtHorasVuelo"
+                                 Width="130"
+                                 Height="28"
+                                 MaxLength="5"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnAgregarPiloto"
+                            Content="Agregar piloto"
+                            Width="200"
+                            Height="40"
+                            Margin="15,25,0,0"
+                            Click="btnAgregarPiloto_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <RadioButton x:Name="rbTodos" 
+                             Content="MOSTRAR TODOS" 
+                             Checked="rbTodos_Checked" 
+                             IsChecked="True" 
+                             Foreground="White" 
+                             FontWeight="Bold" 
+                             Margin="0,0,15,0"
+                             FontSize="15"/>
+
+                <RadioButton x:Name="rbAltasHoras" 
+                             Content="MAS DE 1000 HORAS (LINQ)" 
+                             Checked="rbAltasHoras_Checked" 
+                             Foreground="White" 
+                             FontWeight="Bold" 
+                             Margin="0,0,15,0"
+                             FontSize="15"/>
+
+                <RadioButton x:Name="rbLicenciaA" 
+                             Content="LICENCIA TIPO 001 (LINQ)" 
+                             Checked="rbLicenciaA_Checked" 
+                             Foreground="White" 
+                             FontWeight="Bold"
+                             FontSize="15"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="btnVolver"
+                        Content="Volver"
+                        Width="120"
+                        Height="40"
+                        Click="btnVolver_Click" />
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>

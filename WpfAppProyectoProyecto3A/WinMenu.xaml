@@ -1,0 +1,91 @@
+﻿<Window x:Class="WpfAppProyectoProyecto3A.WinMenu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppProyectoProyecto3A"
+        mc:Ignorable="d"
+        Background="{StaticResource FondoTotal}"
+        Title="WinMenu" Height="600" Width="900">
+    <Grid Margin="35">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="AEROPUERTO"
+                       Foreground="White"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="20,30,20,20"
+                       Width="170"/>
+
+            <Button x:Name="btnVuelos"
+                        Content="Vuelos"
+                        Width="140"
+                        Height="40"
+                        Margin="0,8"
+                        FontWeight="SemiBold"
+                        Click="btnVuelos_Click"/>
+
+            <Button x:Name="btnReservas"
+                        Content="Reservas"
+                        Width="140"
+                        Height="40"
+                        Margin="0,8"
+                        FontWeight="SemiBold"
+                        Click="btnReservas_Click"/>
+
+            <Button x:Name="btnPilotos"
+                        Content="Pilotos"
+                        Width="140"
+                        Height="40"
+                        Margin="0,8"
+                        FontWeight="SemiBold"
+                        Click="btnPilotos_Click"/>
+
+            <Button x:Name="btnAviones"
+                        Content="Aviones"
+                        Width="140"
+                        Height="40"
+                        Margin="0,8"
+                        FontWeight="SemiBold"
+                        Click="btnAviones_Click"/>
+
+            <Button x:Name="btnAeropuertos"
+                        Content="Aeropuertos"
+                        Width="140"
+                        Height="40"
+                        Margin="0,8"
+                        FontWeight="SemiBold"
+                        Click="btnAeropuertos_Click"/>
+
+            <Button x:Name="btnSalir"
+                        Content="Salir"
+                        Width="140"
+                        Height="40"
+                        Margin="0,45,0,0"
+                        FontWeight="SemiBold"
+                        Click="btnSalir_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1"
+                        Margin="20,20,0,0">
+
+            <Label Content="Sistema de Gestión Aeroportuaria"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="White"
+                       Margin="0,0,0,10"
+                       HorizontalAlignment="Center"/>
+
+            <Label x:Name="lblBienvenida"
+                       Content="BIENVENIDO AL PANEL PRINCIPAL"
+                       FontSize="25"
+                       Foreground="White"
+                       Margin="0,0,0,25"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
